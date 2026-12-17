@@ -26,6 +26,8 @@
 
 ---
 
+> **Release status:** The source package is version `1.0.0`; no `v*` release tag has been published yet, so the first `.pkg` release is not live in GitHub Releases or the pkg catalog. Tagging `v*` builds `os-anisette-v3-server-1.0.0.pkg` in CI, publishes the package + FreeBSD binary, and notifies `opnsense-packages` (the manifest entry is already present). Options B–D work today.
+
 ## Features
 
 - **Native OPNsense citizen**: Lives under **Services → Anisette v3 Server**, persists settings in `/conf/config.xml`, respects RBAC ACLs (`page-services-anisette`), and registers with the OPNsense service widget.
@@ -94,12 +96,19 @@ The plugin `Makefile` follows the `Mk/plugins.mk` layout for source-tree builds;
 
 ## Installation
 
-### Option A — Install `.pkg` from GitHub Releases
+### Option A — Install `.pkg` from GitHub Releases *(after first `v*` tag)*
 
-Download `os-anisette-v3-server-<version>.pkg` from [Releases](https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/releases) and install on OPNsense:
+Once the first `v*` release is tagged, download `os-anisette-v3-server-<version>.pkg` from [Releases](https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/releases/latest) and install on OPNsense:
 
 ```sh
 pkg add -f os-anisette-v3-server-1.0.0.pkg
+```
+
+It is also registered in the [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) manifest; after the first `v*` release and catalog rebuild:
+
+```sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+pkg install os-anisette-v3-server
 ```
 
 The package bundles `/usr/local/sbin/anisette-v3-server`, the plugin tree, the `_anisette` user/directories, and plugin registration hooks.

@@ -1,0 +1,9 @@
+<acl>
+    <page-services-anisette>
+        <name>Services: Anisette v3 Server</name>
+        <patterns>
+            <pattern>ui/anisette/*</pattern>
+            <pattern>api/anisette/*</pattern>
+        </patterns>
+    </page-services-anisette>
+</acl>

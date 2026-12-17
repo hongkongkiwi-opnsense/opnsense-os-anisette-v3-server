@@ -1,0 +1,40 @@
+#!/bin/sh
+# PROVIDE: osanisette
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="osanisette"
+rcvar="osanisette_enable"
+command="/usr/sbin/daemon"
+procname="/usr/local/sbin/anisette-v3-server"
+pidfile="/var/run/anisette-v3.pid"
+start_precmd="osanisette_prestart"
+
+load_rc_config $name
+
+: ${osanisette_enable:="NO"}
+: ${osanisette_host:="0.0.0.0"}
+: ${osanisette_port:="6969"}
+: ${osanisette_timeout:="3000"}
+: ${osanisette_path:="/var/db/anisette-v3"}
+: ${osanisette_tls_cert:=""}
+: ${osanisette_tls_key:=""}
+: ${osanisette_logfile:="/var/log/anisette-v3.log"}
+: ${osanisette_user:="_anisette"}
+
+osanisette_prestart()
+{
+    /usr/local/opnsense/scripts/OPNsense/Anisette/prepare.sh || return 1
+    return 0
+}
+
+_flags="--host ${osanisette_host} --port ${osanisette_port} --timeout ${osanisette_timeout} --adi-path ${osanisette_path}"
+if [ -n "${osanisette_tls_cert}" ] && [ -n "${osanisette_tls_key}" ]; then
+    _flags="${_flags} --cert-chain ${osanisette_tls_cert} --private-key ${osanisette_tls_key}"
+fi
+
+command_args="-H -p ${pidfile} -u ${osanisette_user} -o ${osanisette_logfile} /usr/local/opnsense/scripts/OPNsense/Anisette/run.sh ${_flags}"
+
+run_rc_command "$1"

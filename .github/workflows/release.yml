@@ -1,0 +1,88 @@
+name: Test & Build OPNsense Plugin
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+      - name: PHP syntax & unit tests
+        run: |
+          find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/php_unit_test.php
+      - name: Shell syntax checks
+        run: |
+          for f in scripts/*.sh src/etc/rc.d/os-anisette src/etc/rc.syshook.d/start/91-anisette src/opnsense/scripts/OPNsense/Anisette/*.sh; do
+            sh -n "$f"
+          done
+      - name: XML & JSON validation
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          for p in pathlib.Path("src").rglob("*.xml"):
+              ET.parse(p)
+          for p in pathlib.Path("src").rglob("*"):
+              if p.is_file() and "version" in p.parts:
+                  json.loads(p.read_text())
+          print("XML/JSON OK")
+          PY
+
+  build-freebsd-pkg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+      - name: Build FreeBSD binary & .pkg
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.2"
+          usesh: true
+          prepare: pkg install -y ldc dub git curl ca_root_nss
+          run: |
+            sh ./scripts/build-freebsd.sh
+            sh ./scripts/build-pkg.sh
+            ls -lh dist/
+      - name: Upload FreeBSD binary & package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-anisette-v3-server-freebsd-amd64
+          path: |
+            dist/anisette-v3-server-freebsd-amd64
+            dist/*.pkg
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/anisette-v3-server-freebsd-amd64
+            dist/*.pkg
+      - name: Notify opnsense-packages catalog
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+        run: |
+          if [ -z "$PACKAGES_TOKEN" ]; then
+            echo "PACKAGES_TOKEN not set; catalog refreshes on the weekly schedule (see opnsense-packages README)."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer $PACKAGES_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/hongkongkiwi-opnsense/opnsense-packages/dispatches \
+            -d '{"event_type":"pkg-published"}'

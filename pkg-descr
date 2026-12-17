@@ -1,0 +1,6 @@
+OPNsense plugin for running a self-hosted Anisette v3 server directly on
+OPNsense. Manages the bundled anisette-v3-server binary, config.xml settings,
+service controls, provisioning, logs, optional TLS, and firewall-friendly bind
+settings for SideStore, LiveContainer and AltServer clients.
+
+WWW: https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server

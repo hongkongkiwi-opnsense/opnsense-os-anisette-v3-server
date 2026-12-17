@@ -1,0 +1,7 @@
+Anisette v3 server for SideStore, LiveContainer and AltServer.
+
+A small HTTP/WebSocket server that supplies Apple Anisette authentication
+headers. It uses the Provision library and Apple Music Android libraries
+(libCoreADI.so and libstoreservicescore.so) downloaded at runtime.
+
+WWW: https://github.com/Dadoum/anisette-v3-server

@@ -1,0 +1,5 @@
+<menu>
+    <Services>
+        <Anisette VisibleName="Anisette v3 Server" cssClass="fa fa-key" url="/ui/anisette/general/index"/>
+    </Services>
+</menu>

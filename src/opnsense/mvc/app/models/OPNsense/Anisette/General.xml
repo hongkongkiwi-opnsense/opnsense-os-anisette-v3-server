@@ -1,0 +1,45 @@
+<model>
+    <mount>//OPNsense/Anisette</mount>
+    <description>Anisette v3 server settings</description>
+    <version>1.0.0</version>
+    <items>
+        <enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </enabled>
+        <listenaddress type="NetworkField">
+            <Default>0.0.0.0</Default>
+            <Required>Y</Required>
+            <NetMaskAllowed>N</NetMaskAllowed>
+            <ValidationMessage>Please provide a valid IP address to bind to.</ValidationMessage>
+        </listenaddress>
+        <port type="PortField">
+            <Default>6969</Default>
+            <Required>Y</Required>
+            <ValidationMessage>Please provide a valid port number between 1 and 65535.</ValidationMessage>
+        </port>
+        <timeout type="IntegerField">
+            <Default>3000</Default>
+            <Required>Y</Required>
+            <MinimumValue>100</MinimumValue>
+            <MaximumValue>60000</MaximumValue>
+            <ValidationMessage>Timeout must be between 100 and 60000 milliseconds.</ValidationMessage>
+        </timeout>
+        <statedir type="TextField">
+            <Default>/var/db/anisette-v3</Default>
+            <Required>Y</Required>
+            <Mask>/^\/[a-zA-Z0-9._\/-]+$/</Mask>
+            <ValidationMessage>State directory must be an absolute path.</ValidationMessage>
+        </statedir>
+        <tlscert type="TextField">
+            <Required>N</Required>
+            <Mask>/^(\/[a-zA-Z0-9._\/-]+)?$/</Mask>
+            <ValidationMessage>Certificate path must be empty or an absolute path.</ValidationMessage>
+        </tlscert>
+        <tlskey type="TextField">
+            <Required>N</Required>
+            <Mask>/^(\/[a-zA-Z0-9._\/-]+)?$/</Mask>
+            <ValidationMessage>Private key path must be empty or an absolute path.</ValidationMessage>
+        </tlskey>
+    </items>
+</model>

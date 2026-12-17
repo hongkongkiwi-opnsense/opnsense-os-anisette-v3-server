@@ -1,0 +1,44 @@
+<form>
+    <field>
+        <id>general.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+        <help>Enable the Anisette v3 server.</help>
+    </field>
+    <field>
+        <id>general.listenaddress</id>
+        <label>Listen Address</label>
+        <type>text</type>
+        <help>IP address to bind to. Use 0.0.0.0 for all IPv4 interfaces.</help>
+    </field>
+    <field>
+        <id>general.port</id>
+        <label>Listen Port</label>
+        <type>text</type>
+        <help>TCP port for the Anisette server. SideStore's default is 6969.</help>
+    </field>
+    <field>
+        <id>general.timeout</id>
+        <label>Request Timeout (ms)</label>
+        <type>text</type>
+        <help>WebSocket provisioning timeout in milliseconds. Default is 3000.</help>
+    </field>
+    <field>
+        <id>general.statedir</id>
+        <label>State Directory</label>
+        <type>text</type>
+        <help>Directory for device.json, the downloaded Apple libraries and provisioning data. Default is /var/db/anisette-v3.</help>
+    </field>
+    <field>
+        <id>general.tlscert</id>
+        <label>TLS Certificate Chain</label>
+        <type>text</type>
+        <help>Optional absolute path to a PEM certificate chain readable by the _anisette user. Requires TLS Private Key.</help>
+    </field>
+    <field>
+        <id>general.tlskey</id>
+        <label>TLS Private Key</label>
+        <type>text</type>
+        <help>Optional absolute path to the PEM private key. Requires TLS Certificate Chain.</help>
+    </field>
+</form>

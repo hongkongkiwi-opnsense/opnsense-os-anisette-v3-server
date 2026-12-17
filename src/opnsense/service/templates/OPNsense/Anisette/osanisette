@@ -1,0 +1,18 @@
+{% if helpers.exists('OPNsense.Anisette.enabled') and OPNsense.Anisette.enabled == '1' %}
+osanisette_enable="YES"
+{% else %}
+osanisette_enable="NO"
+{% endif %}
+osanisette_host="{{ OPNsense.Anisette.listenaddress|default('0.0.0.0') }}"
+osanisette_port="{{ OPNsense.Anisette.port|default('6969') }}"
+osanisette_timeout="{{ OPNsense.Anisette.timeout|default('3000') }}"
+osanisette_path="{{ OPNsense.Anisette.statedir|default('/var/db/anisette-v3') }}"
+{% set tlscert = OPNsense.Anisette.tlscert|default('') %}
+{% set tlskey = OPNsense.Anisette.tlskey|default('') %}
+{% if tlscert and tlskey %}
+osanisette_tls_cert="{{ tlscert }}"
+osanisette_tls_key="{{ tlskey }}"
+{% else %}
+osanisette_tls_cert=""
+osanisette_tls_key=""
+{% endif %}

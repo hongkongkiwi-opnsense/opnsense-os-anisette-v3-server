@@ -1,0 +1,40 @@
+# OPNsense Anisette v3 Server (`os-anisette-v3-server`)
+
+> Native OPNsense plugin for running a self-hosted Anisette v3 server on the firewall with a bundled FreeBSD amd64 `anisette-v3-server` binary for SideStore, LiveContainer and AltServer.
+
+## Quick Facts
+- **Repository:** https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server
+- **Package / Plugin:** `os-anisette-v3-server` (`PLUGIN_NAME=anisette-v3-server`)
+- **OPNsense Menu:** `Services → Anisette v3 Server`
+- **Config XML Root:** `/conf/config.xml` → `<OPNsense><Anisette>`
+- **Binary:** `/usr/local/sbin/anisette-v3-server` (run as unprivileged `_anisette` user)
+- **Default Endpoint:** `http://<opnsense-lan-ip>:6969` (v1 `/`, v3 `/v3/client_info`, `/v3/get_headers`, `/v3/provisioning_session`)
+- **State / Runtime / Log:** `/var/db/anisette-v3`, `/var/run/anisette-v3`, `/var/log/anisette-v3.log`
+- **Compatibility:** OPNsense 25/26, FreeBSD 14/15 `amd64`
+
+## Install & Deploy
+- **1-line installer on OPNsense (as root):**
+  `fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/scripts/install.sh | sh`
+- **Install release `.pkg`:** `pkg add -f os-anisette-v3-server-1.0.0.pkg`
+- **Deploy from macOS/Linux over SSH:** `sh scripts/deploy.sh root@<opnsense-ip>`
+- **Build native binary + `.pkg` (FreeBSD/CI):** `sh scripts/build-freebsd.sh && sh scripts/build-pkg.sh`
+- **Uninstall:** `sh scripts/uninstall.sh` (`--purge` removes state/logs)
+
+## Configuration
+- Enable, bind address (`0.0.0.0` default), port (`6969` default), WebSocket timeout (`3000` ms), state directory (`/var/db/anisette-v3`).
+- Optional TLS: set both PEM certificate chain and private key paths readable by `_anisette`, or reverse-proxy through `os-haproxy` / `os-nginx`.
+- First start downloads `libCoreADI.so` and `libstoreservicescore.so` from Apple's Android Music APK and provisions the device (outbound HTTPS/DNS required). Use the GUI **Download Libraries & Provision** / **Show Log** actions or `configctl anisette provision` / `configctl anisette log`.
+
+## Firewall & Security
+- The endpoint has **no authentication**. Keep it on a trusted LAN or reach it over VPN; avoid public WAN port-forwards.
+- State data in `/var/db/anisette-v3` is account-sensitive ADI/device data; keep permissions restricted to `_anisette`.
+- Use a secondary Apple account as recommended by the Provision project.
+
+## SideStore
+- Host a `servers.json` (see `examples/servers.json`) and set it under **SideStore → Settings → Anisette Servers**.
+- SideStore signs and refreshes apps on-device; this plugin only supplies Apple Anisette headers.
+
+## Documentation
+- [README.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/README.md): Installation, configuration, SideStore setup, and troubleshooting
+- [CHANGELOG.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/CHANGELOG.md): Release history
+- [SECURITY.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/SECURITY.md): Security policy

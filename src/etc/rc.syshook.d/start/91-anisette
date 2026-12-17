@@ -1,0 +1,9 @@
+#!/bin/sh
+RC="/usr/local/etc/rc.d/os-anisette"
+
+if [ -x "$RC" ]; then
+    "$RC" enabled >/dev/null 2>&1 && {
+        "$RC" status >/dev/null 2>&1 || "$RC" start </dev/null >/dev/null 2>&1
+    }
+fi
+exit 0

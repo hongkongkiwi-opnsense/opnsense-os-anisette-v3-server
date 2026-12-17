@@ -1,0 +1,8 @@
+{
+  "servers": [
+    {
+      "name": "opnsense-anisette",
+      "address": "https://firewall.example.com:6969"
+    }
+  ]
+}

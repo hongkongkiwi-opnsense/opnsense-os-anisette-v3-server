@@ -5,8 +5,8 @@
 **Native OPNsense plugin for running a self-hosted Anisette v3 server on the firewall, with a bundled FreeBSD amd64 `anisette-v3-server` binary for SideStore, LiveContainer and AltServer.**
 
 <p>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server?label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server?label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
   <img src="https://img.shields.io/badge/OPNsense-25%20%2F%2026-D94F00.svg" alt="OPNsense 25 / 26" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20%2F%2015%20amd64-AB2B28.svg" alt="FreeBSD 14 / 15 amd64" />
@@ -98,16 +98,16 @@ The plugin `Makefile` follows the `Mk/plugins.mk` layout for source-tree builds;
 
 ### Option A — Install `.pkg` from GitHub Releases *(after first `v*` tag)*
 
-Once the first `v*` release is tagged, download `os-anisette-v3-server-<version>.pkg` from [Releases](https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/releases/latest) and install on OPNsense:
+Once the first `v*` release is tagged, download `os-anisette-v3-server-<version>.pkg` from [Releases](https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/releases/latest) and install on OPNsense:
 
 ```sh
 pkg add -f os-anisette-v3-server-1.0.0.pkg
 ```
 
-It is also registered in the [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) manifest; after the first `v*` release and catalog rebuild:
+It is also registered in the [`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages) manifest; after the first `v*` release and catalog rebuild:
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 pkg install os-anisette-v3-server
 ```
 
@@ -116,7 +116,7 @@ The package bundles `/usr/local/sbin/anisette-v3-server`, the plugin tree, the `
 ### Option B — 1-Line Installer on OPNsense
 
 ```sh
-fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/scripts/install.sh | sh
+fetch -o - https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/main/scripts/install.sh | sh
 ```
 
 ### Option C — Deploy over SSH from macOS / Linux
@@ -238,13 +238,17 @@ For the `.pkg` install, use `pkg delete os-anisette-v3-server` (and remove `/var
 
 ---
 
+## TrueNAS / Docker
+
+Also packaged as a TrueNAS SCALE app in [`truenas-packages`](https://github.com/hongkongkiwi-selfhosted/truenas-packages/tree/main/apps/anisette-v3-server), using the upstream `dadoum/anisette-v3-server` image.
+
 ## Related OPNsense Plugins
 
-- **[`os-rustdesk-server`](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server)** — Self-hosted RustDesk ID/rendezvous (`hbbs`) & relay (`hbbr`) server.
-- **[`os-proxycheap`](https://github.com/hongkongkiwi-opnsense/opnsense-os-proxycheap)** — Proxy-Cheap account sync, WAN whitelisting and PF + Xray-core policy routing.
-- **[`os-stealth-tunnels`](https://github.com/hongkongkiwi-opnsense/opnsense-os-stealth-tunnels)** — VLESS+Reality, Hysteria2, AmneziaWG, residential exit nodes.
-- **[`os-turn`](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn)** — Authenticated STUN/TURN server for WebRTC signalling.
-- **[`os-unifi-frontend`](https://github.com/hongkongkiwi-opnsense/opnsense-os-unifi-frontend)** — UniFi controller frontend with embedded console and MCP server.
+- **[`os-rustdesk-server`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustdesk-server)** — Self-hosted RustDesk ID/rendezvous (`hbbs`) & relay (`hbbr`) server.
+- **[`os-proxycheap`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-proxycheap)** — Proxy-Cheap account sync, WAN whitelisting and PF + Xray-core policy routing.
+- **[`os-stealth-tunnels`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-stealth-tunnels)** — VLESS+Reality, Hysteria2, AmneziaWG, residential exit nodes.
+- **[`os-turn`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn)** — Authenticated STUN/TURN server for WebRTC signalling.
+- **[`os-unifi-frontend`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-unifi-frontend)** — UniFi controller frontend with embedded console and MCP server.
 
 ## Credits
 

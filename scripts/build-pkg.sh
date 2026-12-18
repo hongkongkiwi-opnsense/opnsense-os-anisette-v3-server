@@ -38,7 +38,7 @@ origin: "sysutils/os-anisette-v3-server"
 categories: ["sysutils"]
 licenses: ["BSD2CLAUSE"]
 comment: "Anisette v3 Server for SideStore, LiveContainer and AltServer"
-www: "https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server"
+www: "https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server"
 maintainer: "andy@starship.nexus"
 prefix: "/"
 abi: "${ABI}"

@@ -3,7 +3,7 @@
 > Native OPNsense plugin for running a self-hosted Anisette v3 server on the firewall with a bundled FreeBSD amd64 `anisette-v3-server` binary for SideStore, LiveContainer and AltServer.
 
 ## Quick Facts
-- **Repository:** https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server
+- **Repository:** https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server
 - **Package / Plugin:** `os-anisette-v3-server` (`PLUGIN_NAME=anisette-v3-server`)
 - **OPNsense Menu:** `Services → Anisette v3 Server`
 - **Config XML Root:** `/conf/config.xml` → `<OPNsense><Anisette>`
@@ -14,7 +14,7 @@
 
 ## Install & Deploy
 - **1-line installer on OPNsense (as root):**
-  `fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/scripts/install.sh | sh`
+  `fetch -o - https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/main/scripts/install.sh | sh`
 - **Install release `.pkg`:** `pkg add -f os-anisette-v3-server-1.0.0.pkg`
 - **Deploy from macOS/Linux over SSH:** `sh scripts/deploy.sh root@<opnsense-ip>`
 - **Build native binary + `.pkg` (FreeBSD/CI):** `sh scripts/build-freebsd.sh && sh scripts/build-pkg.sh`
@@ -35,6 +35,6 @@
 - SideStore signs and refreshes apps on-device; this plugin only supplies Apple Anisette headers.
 
 ## Documentation
-- [README.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/README.md): Installation, configuration, SideStore setup, and troubleshooting
-- [CHANGELOG.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/CHANGELOG.md): Release history
-- [SECURITY.md](https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server/main/SECURITY.md): Security policy
+- [README.md](https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/main/README.md): Installation, configuration, SideStore setup, and troubleshooting
+- [CHANGELOG.md](https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/main/CHANGELOG.md): Release history
+- [SECURITY.md](https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server/main/SECURITY.md): Security policy

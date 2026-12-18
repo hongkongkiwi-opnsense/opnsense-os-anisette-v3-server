@@ -2,7 +2,7 @@
 # 1-line installer for os-anisette-v3-server on OPNsense (run as root).
 set -eu
 
-REPO_URL="${ANISETTE_PLUGIN_REPO_URL:-https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server}"
+REPO_URL="${ANISETTE_PLUGIN_REPO_URL:-https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server}"
 TMPDIR="$(mktemp -d /tmp/anisette-plugin-install.XXXXXX)"
 trap 'rm -rf "$TMPDIR"' EXIT
 
